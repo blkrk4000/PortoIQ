@@ -1,7 +1,8 @@
 import { CarrierConfig, Tariff } from './types';
 
-// Stand der Daten: 16.11.2026 (alle Anbieter gegen offizielle Seiten geprüft)
-export const DEFAULT_LAST_UPDATED = '16.11.2026';
+// Stand der Daten: 22.12.2026. Deutsche Post/DHL: Preise gültig ab 01.01.2027
+// (BNetzA vorläufig genehmigt am 18.12.2026). Hermes/DPD/GLS: keine Änderung angekündigt.
+export const DEFAULT_LAST_UPDATED = '22.12.2026';
 
 // Carrier Branding
 export const CARRIERS: Record<string, CarrierConfig> = {
@@ -48,7 +49,7 @@ export const CARRIERS: Record<string, CarrierConfig> = {
 };
 
 /**
- * TARIFF DATABASE (Stand 16.11.2026)
+ * TARIFF DATABASE (Stand 22.12.2026)
  * Base values for domestic DE shipping (Online Preise).
  */
 export const TARIFFS: Tariff[] = [
@@ -57,7 +58,7 @@ export const TARIFFS: Tariff[] = [
     id: 'post-standardbrief',
     carrier: 'DEUTSCHEPOST',
     name: 'Standardbrief',
-    price: 0.95, 
+    price: 1.15,
     currency: '€',
     maxWeight: 0.02, // 20g
     maxDimensions: { length: 23.5, width: 12.5, height: 0.5 },
@@ -67,7 +68,7 @@ export const TARIFFS: Tariff[] = [
     id: 'post-kompaktbrief',
     carrier: 'DEUTSCHEPOST',
     name: 'Kompaktbrief',
-    price: 1.10, 
+    price: 1.25,
     currency: '€',
     maxWeight: 0.05, // 50g
     maxDimensions: { length: 23.5, width: 12.5, height: 1.0 },
@@ -77,28 +78,28 @@ export const TARIFFS: Tariff[] = [
     id: 'post-grossbrief',
     carrier: 'DEUTSCHEPOST',
     name: 'Großbrief',
-    price: 1.80, 
+    price: 2.35,
     currency: '€',
-    maxWeight: 0.5, // 500g
-    maxDimensions: { length: 35.3, width: 25, height: 2.0 },
+    maxWeight: 1.0, // 1kg
+    maxDimensions: { length: 35.3, width: 25, height: 3.0 },
     features: ['Dokumente & Waren', 'Keine Haftung'],
   },
   {
     id: 'post-maxibrief',
     carrier: 'DEUTSCHEPOST',
     name: 'Maxibrief',
-    price: 2.90, 
+    price: 5.00,
     currency: '€',
-    maxWeight: 1.0, // 1kg
-    maxDimensions: { length: 35.3, width: 25, height: 5.0 },
+    maxWeight: 2.0, // 2kg
+    maxDimensions: { length: 38.1, width: 30.5, height: 3.0 },
     features: ['Dokumente & Waren', 'Keine Haftung'],
   },
-  // Neue Warensendungs-Struktur 2026
+  // Warensendung: bleibt auch 2027 bis 5 cm hoch
   {
     id: 'post-warensendung-1000',
     carrier: 'DEUTSCHEPOST',
     name: 'Warensendung (bis 1000g)',
-    price: 2.70, 
+    price: 3.10,
     currency: '€',
     maxWeight: 1.0, // 1kg
     maxDimensions: { length: 35.3, width: 25, height: 5.0 },
@@ -108,23 +109,23 @@ export const TARIFFS: Tariff[] = [
     id: 'post-warensendung-2000',
     carrier: 'DEUTSCHEPOST',
     name: 'Warensendung (bis 2000g)',
-    price: 3.55, // 2.70 + 0.85 Zuschlag
+    price: 4.00, // 3.10 + 0.90 Zuschlag
     currency: '€',
     maxWeight: 2.0, // 2kg
     maxDimensions: { length: 35.3, width: 25, height: 5.0 },
     features: ['Waren & Bücher', 'Längere Laufzeit'],
   },
 
-  // --- DHL (Online Preise März 2026) ---
+  // --- DHL (Online Preise ab 01.01.2027) ---
   {
     id: 'dhl-paeckchen-s',
     carrier: 'DHL',
     name: 'Päckchen S',
-    price: 4.19,
+    price: 4.49,
     currency: '€',
-    maxWeight: 2,
-    maxDimensions: { length: 35, width: 25, height: 10 },
-    features: ['Keine Haftung', 'Sendungsverfolgung nur bei eBay-Versand (Pilot bis Ende 2026)'],
+    maxWeight: 1,
+    maxDimensions: { length: 35, width: 25, height: 5 },
+    features: ['Haftung bis 20 €', 'Sendungsverfolgung'],
   },
   {
     id: 'dhl-paeckchen-m',
@@ -132,9 +133,9 @@ export const TARIFFS: Tariff[] = [
     name: 'Päckchen M',
     price: 5.19,
     currency: '€',
-    maxWeight: 2,
+    maxWeight: 1,
     maxDimensions: { length: 60, width: 30, height: 15 },
-    features: ['Keine Haftung', 'Sendungsverfolgung nur bei eBay-Versand (Pilot bis Ende 2026)'],
+    features: ['Haftung bis 20 €', 'Sendungsverfolgung'],
   },
   {
     id: 'dhl-paket-2kg',
@@ -160,7 +161,7 @@ export const TARIFFS: Tariff[] = [
     id: 'dhl-paket-10kg',
     carrier: 'DHL',
     name: 'Paket 10 kg',
-    price: 10.49,
+    price: 11.49,
     currency: '€',
     maxWeight: 10,
     maxDimensions: { length: 120, width: 60, height: 60 },
@@ -170,7 +171,7 @@ export const TARIFFS: Tariff[] = [
     id: 'dhl-paket-20kg',
     carrier: 'DHL',
     name: 'Paket 20 kg',
-    price: 18.99,
+    price: 19.99,
     currency: '€',
     maxWeight: 20,
     maxDimensions: { length: 120, width: 60, height: 60 },
@@ -180,7 +181,7 @@ export const TARIFFS: Tariff[] = [
     id: 'dhl-paket-31kg',
     carrier: 'DHL',
     name: 'Paket 31,5 kg',
-    price: 23.99,
+    price: 24.99,
     currency: '€',
     maxWeight: 31.5,
     maxDimensions: { length: 120, width: 60, height: 60 },
