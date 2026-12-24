@@ -27,7 +27,8 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
+          // Nur eigene alte Caches: alle Apps auf blkrk4000.github.io teilen sich denselben Speicher
+          if (cache.startsWith('portoiq-') && cache !== CACHE_NAME) {
             return caches.delete(cache);
           }
         })
