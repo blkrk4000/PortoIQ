@@ -2,7 +2,7 @@ import { CarrierConfig, Tariff } from './types';
 
 // Stand der Daten: 22.12.2026. Deutsche Post/DHL: Preise gültig ab 01.01.2027
 // (BNetzA vorläufig genehmigt am 18.12.2026). Hermes/DPD/GLS: keine Änderung angekündigt.
-export const DEFAULT_LAST_UPDATED = '22.12.2026';
+export const DEFAULT_LAST_UPDATED = '01.01.2027';
 
 // Carrier Branding
 export const CARRIERS: Record<string, CarrierConfig> = {
