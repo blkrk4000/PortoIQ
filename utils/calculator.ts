@@ -83,8 +83,10 @@ export const calculateBestRates = (specs: PackageSpecs, tariffs: Tariff[]): Calc
     finalResults.push(cheapest);
 
     // B. Check for liability (Haftung) or if it's a Warensendung vs Standard
+    // "Haftung bis 20 €" (DHL Päckchen ab 2027) zählt nicht als versichert,
+    // damit zusätzlich das günstigste Paket mit richtiger Haftung angezeigt wird.
     const hasLiability = (t: Tariff) => t.features.some(f => 
-      f.includes('Haftung') && !f.toLowerCase().includes('keine')
+      f.includes('Haftung') && !f.toLowerCase().includes('keine') && f !== 'Haftung bis 20 €'
     );
 
     // Special logic for Deutsche Post: 
